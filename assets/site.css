@@ -237,3 +237,5 @@ footer.site .legal{border-top:1px solid rgba(199,227,107,.2);margin-top:34px;pad
 .fab{left:26px;bottom:26px;width:64px;height:64px;color:#0f2f23;border:3px solid #0f2f23;background:radial-gradient(circle at 30% 20%,#f4fbc9,#c7e36b 50%,#9fca2f);box-shadow:0 0 0 3px #c7e36b,0 0 0 5px rgba(255,255,255,.9),0 12px 26px rgba(0,0,0,.5),inset 0 -4px 8px rgba(70,100,10,.4)}
 .fab svg{fill:#0f2f23;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
 .fab:before{inset:-12px;border:2px solid rgba(199,227,107,.85)}
+.gal.ant{grid-auto-rows:340px}
+@media(max-width:760px){.gal.ant{grid-template-columns:1fr;grid-auto-rows:270px}.gal.ant figure:last-child:nth-child(odd){grid-column:auto}}

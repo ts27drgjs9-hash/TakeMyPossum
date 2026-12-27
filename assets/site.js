@@ -12,13 +12,13 @@ var li=lb.querySelector('img'),lp=lb.querySelector('p');
 function close(){lb.classList.remove('open')}
 lb.addEventListener('click',close);d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 d.querySelectorAll('.gal figure').forEach(function(f){f.addEventListener('click',function(){var im=f.querySelector('img'),c=f.querySelector('figcaption');li.src=im.currentSrc||im.src;li.alt=im.alt;lp.textContent=c?c.textContent:'';lb.classList.add('open')})});
-// quote form -> email draft
-var form=d.getElementById('quoteForm');
-if(form){form.addEventListener('submit',function(e){e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}
-function v(id){var x=d.getElementById(id);return x?x.value.trim():''}
-var body='What do you need: '+v('svc')+'\nSuburb: '+v('suburb')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\n\nWhat have you noticed?\n'+v('notes');
+// quote forms -> email draft (every form.q on the page)
+d.querySelectorAll('form.q').forEach(function(form){
+form.addEventListener('submit',function(e){e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}
+function v(n){var x=form.querySelector('[name="'+n+'"]');return x?x.value.trim():''}
+var body='What do you need: '+v('svc')+'\nSuburb: '+v('suburb')+'\nName: '+v('name')+'\nPhone: '+v('phone')+(v('email')?'\nEmail: '+v('email'):'')+(v('notes')?'\n\nWhat have you noticed?\n'+v('notes'):'');
 var to=form.getAttribute('data-to');
-var st=d.getElementById('formStatus');if(st)st.textContent='Your email app should open with your enquiry ready. Press send there to complete it. If nothing opens, email '+to+' or call 0489 202 200.';
-window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Quote request from TakeMyPossum website')+'&body='+encodeURIComponent(body)})}
+var st=form.querySelector('.fstatus');if(st)st.textContent='Your email app should open with your enquiry ready. Press send there to complete it. If nothing opens, email '+to+' or call 0401 042 325.';
+window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Quote request from TakeMyPossum website')+'&body='+encodeURIComponent(body)})});
 var y=d.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 })();
